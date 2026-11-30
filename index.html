@@ -1,0 +1,1066 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chetanya Sangwan Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800;62..125,900&family=Manrope:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: an animated dark cover, a short intro, then one playful case study for HUG N FEEL in its own candy-pastel world. */
+:root{
+  --paper:#F4F3EF; --card:#FFFFFF; --ink:#0E0F12; --muted:#5E626B; --line:#DFDDD6; --accent:#1FB591;
+  --pink:#E8429A; --blue:#2F9BDB; --orange:#F2872E; --cream:#FDF3D8;
+  --display:"Archivo", "Arial Narrow", system-ui, sans-serif;
+  --body:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --hand:"Caveat", cursive;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance}
+.kicker{font:700 12px/1.3 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--ink) 92%,transparent);backdrop-filter:blur(10px);color:#F4F3EF}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px}
+nav.top .mk{font:900 18px/1 var(--display);font-stretch:110%;text-decoration:none}
+nav.top .mk span{color:var(--accent)}
+nav.top ul{display:flex;gap:clamp(12px,2.4vw,28px);list-style:none;margin:0;padding:0;font-size:13px;font-weight:600}
+nav.top ul a{text-decoration:none;opacity:.75}
+nav.top ul a:hover{opacity:1}
+
+/* ===== animated cover ===== */
+.cover{background:var(--ink);color:#F4F3EF;position:relative;overflow:hidden;isolation:isolate}
+.cover canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.cover .wrap{min-height:min(88vh,760px);padding-top:clamp(40px,6vw,72px);padding-bottom:clamp(40px,6vw,64px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media (max-width:900px){.cover .wrap{grid-template-columns:1fr;min-height:0}}
+.cover .role{color:#9AA0A8}
+.year{display:flex;font:900 clamp(96px,17vw,240px)/.8 var(--display);font-stretch:62%;letter-spacing:-.02em}
+.year span{display:inline-block;background:linear-gradient(100deg,#24B79A,#407CDC,#E8429A,#F2872E,#24B79A);background-size:400% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise .9s cubic-bezier(.2,.9,.2,1.15) both, hue 9s linear infinite}
+.year span:nth-child(2){animation-delay:.08s,0s}.year span:nth-child(3){animation-delay:.16s,0s}.year span:nth-child(4){animation-delay:.24s,0s}
+.word{font:900 clamp(40px,5.8vw,88px)/.86 var(--display);font-stretch:112%;letter-spacing:-.03em;margin-top:10px;overflow:hidden}
+@media (max-width:900px){.word{font-size:clamp(40px,11.5vw,100px)}}
+.word span{display:inline-block;animation:rise .9s .35s cubic-bezier(.2,.9,.2,1.1) both}
+.who{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:26px;font-size:15px;opacity:.85;animation:fade .8s .7s both}
+.who b{display:block;font:800 22px/1.2 var(--display)}
+.hand{font:600 30px/1 var(--hand);color:#FFB3D9;display:inline-block;margin-top:18px;transform:rotate(-4deg);animation:fade .8s 1s both}
+@keyframes rise{from{transform:translateY(105%);opacity:0}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
+@keyframes hue{to{background-position:400% 0}}
+.stack{position:relative;height:clamp(340px,40vw,520px)}
+.stack figure{position:absolute;margin:0;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);animation:pop .9s cubic-bezier(.2,.9,.25,1.2) both, bob 6s ease-in-out infinite}
+.stack img{width:100%;height:auto}
+.stack .a{width:58%;left:0;top:6%;--r:-8deg;animation-delay:.5s,1.4s}
+.stack .b{width:50%;right:0;top:0;--r:7deg;animation-delay:.65s,2.2s}
+.stack .c{width:62%;left:20%;bottom:2%;z-index:2;--r:-2deg;animation-delay:.8s,1.8s}
+.deck{position:relative;height:clamp(340px,40vw,520px);perspective:1400px}
+.deck>button.dk{position:absolute;left:50%;top:45%;width:84%;aspect-ratio:16/10;margin:0;padding:0;border:0;border-radius:16px;overflow:hidden;background:#fff;cursor:pointer;box-shadow:0 30px 60px -20px rgba(0,0,0,.75);transform:translate(-50%,-50%) scale(.6);opacity:0;z-index:0;transition:transform .9s cubic-bezier(.22,.9,.25,1),opacity .7s ease,filter .7s ease}
+.deck>button.dk img{width:100%;height:100%;object-fit:cover;display:block}
+.deck>button.dk.fit img{object-position:50% 18%}
+.deck>button.dk[data-p="0"]{transform:translate(-50%,-50%) rotate(-1.5deg);opacity:1;z-index:3}
+.deck>button.dk[data-p="-1"]{transform:translate(-78%,-56%) rotate(-9deg) scale(.72);opacity:.9;z-index:2;filter:brightness(.6)}
+.deck>button.dk[data-p="1"]{transform:translate(-22%,-58%) rotate(8deg) scale(.72);opacity:.9;z-index:2;filter:brightness(.6)}
+.deck>button.dk[data-p="2"]{transform:translate(-20%,-60%) rotate(12deg) scale(.6);opacity:0;z-index:1}
+.deck>button.dk[data-p="-2"]{transform:translate(-80%,-60%) rotate(-12deg) scale(.6);opacity:0;z-index:1}
+.deck .lab{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:8px;background:rgba(14,15,18,.82);backdrop-filter:blur(6px);color:#F4F3EF;font:700 13px/1 var(--body);padding:8px 12px 8px 8px;border-radius:999px;opacity:0;transform:translateY(8px);transition:opacity .5s .3s,transform .5s .3s}
+.deck .lab i{font-style:normal;background:var(--accent);color:#0E0F12;border-radius:999px;padding:4px 7px;font-size:11px}
+.deck>button.dk[data-p="0"] .lab{opacity:1;transform:none}
+.deck>button.dk:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.deck .dots{position:absolute;left:0;right:0;bottom:4%;display:flex;justify-content:center;gap:7px;z-index:4}
+.deck .dots button{width:8px;height:8px;border-radius:999px;border:0;padding:0;background:#4A4D55;cursor:pointer;transition:width .4s,background .4s}
+.deck .dots button[aria-selected="true"]{width:26px;background:var(--accent)}
+@media (max-width:900px){.deck{height:clamp(280px,76vw,460px)}.deck>button.dk{width:78%}.deck .dots{bottom:0}}
+@keyframes pop{from{opacity:0;transform:translateY(60px) scale(.85) rotate(0)}to{opacity:1;transform:rotate(var(--r))}}
+@keyframes bob{0%,100%{transform:rotate(var(--r)) translateY(0)}50%{transform:rotate(var(--r)) translateY(-12px)}}
+.marquee{border-top:1px solid #2A2C31;overflow:hidden;white-space:nowrap;padding:14px 0}
+.marquee div{display:inline-block;animation:mq 30s linear infinite;font:800 clamp(18px,2.2vw,26px)/1 var(--display);font-stretch:115%}
+.marquee span{margin:0 18px}.marquee i{font-style:normal;color:var(--accent)}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){.year span,.word span,.who,.hand,.stack figure,.marquee div{animation:none!important}}
+
+/* intro */
+.about-l{display:flex;flex-direction:column;align-items:flex-start}
+@media (min-width:901px){#about.intro{grid-template-columns:minmax(0,380px) minmax(0,1fr);column-gap:clamp(28px,3.5vw,48px)}}
+.pframe{position:relative;margin:clamp(90px,10vw,130px) 0 34px 6px;width:min(100%,360px);background:#fff;padding:12px 12px 0;border-radius:6px;box-shadow:0 22px 40px -18px rgba(20,20,30,.35),0 2px 6px rgba(20,20,30,.08);transform:rotate(-3deg)}
+.pframe .photo{position:relative;aspect-ratio:4/4.6;border-radius:3px;background:radial-gradient(circle at 30% 25%,#FFD9E6 0,transparent 55%),radial-gradient(circle at 80% 80%,#CFF3E8 0,transparent 60%),#F6EDE6}
+.pframe .clip{position:absolute;left:-30%;right:-30%;top:-48%;bottom:0;overflow:hidden;pointer-events:none}
+.pframe .clip img{position:absolute;left:50%;top:6px;width:62.5%;height:auto;transform:translateX(-50%);filter:drop-shadow(0 10px 14px rgba(0,0,0,.18))}
+.pframe figcaption{font:600 26px/1 var(--hand);color:#1E1F24;text-align:center;padding:14px 0 16px}
+.pframe .tape{position:absolute;z-index:2;bottom:96px;left:-28px;width:84px;height:24px;background:rgba(255,214,102,.8);transform:rotate(-38deg);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.pframe .nametag{position:absolute;z-index:2;right:-26px;bottom:62px;background:#E5484D;color:#fff;border-radius:10px;padding:6px 12px 8px;font:800 20px/1 var(--hand);transform:rotate(7deg);box-shadow:0 6px 14px -6px rgba(0,0,0,.4);text-align:center}
+.pframe .nametag small{display:block;font:700 10px/1.4 var(--body);letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+.about-l .xp{width:100%}
+.reveal-me .pframe .clip img,.pframe .clip img{animation:popOut .9s .15s cubic-bezier(.2,.9,.3,1.25) both}
+@keyframes popOut{from{opacity:0;transform:translate(-50%,40%)}to{opacity:1;transform:translateX(-50%)}}
+@media (max-width:900px){.intro>.about-l,.intro>.about-r{display:contents}.intro{row-gap:0}.about-r>.kicker{order:1}.about-r>h2{order:2}.about-l>.pframe{order:3;justify-self:center;margin-left:auto;margin-right:auto}.about-r>*{order:4}.about-l>.xp{order:5;margin-top:36px}}
+
+@media (prefers-reduced-motion:reduce){.pframe .clip img{animation:none}}
+
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,72px);padding:clamp(56px,8vw,104px) 0}
+@media (max-width:900px){.intro{grid-template-columns:1fr}}
+.intro h2{font:900 clamp(40px,5.4vw,72px)/.92 var(--display);font-stretch:118%;letter-spacing:-.03em;margin-top:10px}
+.intro p{font-size:clamp(17px,1.5vw,19px);margin:18px 0 0;max-width:60ch}
+.grid2{display:grid;grid-template-columns:1.5fr 1fr;gap:22px;margin-top:28px}
+@media (max-width:520px){.grid2{grid-template-columns:1fr}}
+.xp{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line);max-width:420px}
+.xp li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.xp b{font:700 16px/1.25 var(--display)}
+.xp span{font-size:14px;color:var(--muted)}
+.xp time{grid-row:span 2;font-size:13px;color:var(--muted);text-align:right;white-space:nowrap}
+.xp li.now b::after{content:"Now";margin-left:8px;font:700 10px var(--body);letter-spacing:.1em;text-transform:uppercase;background:var(--accent);color:#0E0F12;padding:3px 7px;border-radius:999px;vertical-align:middle}
+.grid2 h3{font:700 12px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:500}
+.lnk{display:inline-flex;align-items:center;gap:10px;margin:28px 8px 0 0;padding:13px 20px;border-radius:999px;background:var(--ink);color:#F4F3EF;text-decoration:none;font-weight:700;transition:transform .15s}
+.lnk:hover{transform:translateY(-2px)}
+.lnk.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+
+
+/* ===== project index + switcher ===== */
+.work{padding:0 0 clamp(56px,8vw,96px)}
+.work-h{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.work-h h2{font:900 clamp(40px,5.4vw,72px)/.92 var(--display);font-stretch:118%;letter-spacing:-.03em}
+.work-h h2 sup{font-size:.4em;color:var(--accent);vertical-align:top;margin-left:6px}
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.pcard{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}
+.pcard:hover,.pcard:focus-visible{transform:translateY(-6px);box-shadow:0 26px 50px -28px rgba(10,20,30,.55)}
+.pcard:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.pcard .thumb{aspect-ratio:16/10;overflow:hidden}
+.pcard .thumb{background:#fff}
+.pcard .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.pcard:hover .thumb img{transform:scale(1.05)}
+.pcard .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px}
+.pcard .num{font:900 15px var(--display);color:var(--accent)}
+.pcard .t{font:900 26px/1.05 var(--display);font-stretch:112%;letter-spacing:-.02em}
+.pcard .d{font-size:14px;color:var(--muted)}
+.pcard .go{margin-top:8px;font:700 14px var(--body);display:inline-flex;align-items:center;gap:8px}
+.pcard .go b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;transition:transform .2s}
+.pcard:hover .go b{transform:translateX(4px)}
+.pbar{position:sticky;top:56px;z-index:20;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.pbar .wrap{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-top:10px;padding-bottom:10px}
+.pbar .wrap::-webkit-scrollbar{display:none}
+.pbar button{flex:none;white-space:nowrap;font:600 14px var(--body);padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.pbar button[aria-current="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pbar .all{margin-right:8px;position:sticky;left:0;z-index:1;box-shadow:-120px 0 0 0 var(--paper),12px 0 12px -2px var(--paper)}
+.pbar .count{font:600 13px var(--body);color:var(--muted);margin-left:4px}
+.next{display:flex;justify-content:center;margin-top:clamp(40px,6vw,64px)}
+.next button{font:800 18px var(--display);padding:16px 26px;border-radius:999px;border:0;background:var(--ink);color:#fff;cursor:pointer;transition:transform .15s}
+.next button:hover{transform:translateY(-2px)}
+.js .proj[hidden], .js .pbar[hidden]{display:none}
+.no-js .next{display:none}
+
+/* ===== HUG N FEEL ===== */
+.hnf{background:var(--cream);padding:clamp(56px,8vw,96px) 0;position:relative;overflow:hidden}
+.hnf::before,.hnf::after{content:"";position:absolute;border-radius:50%;filter:blur(60px);opacity:.45;z-index:0}
+.hnf::before{width:420px;height:420px;background:#FFC1DE;top:-120px;right:-80px}
+.hnf::after{width:380px;height:380px;background:#BDE3FA;bottom:10%;left:-140px}
+.hnf .wrap{position:relative;z-index:1}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media (max-width:900px){.hero{grid-template-columns:1fr}}
+.hero h2{font:900 clamp(52px,8vw,118px)/.84 var(--display);font-stretch:118%;letter-spacing:-.035em}
+.hero h2 .p{color:var(--pink)}.hero h2 .b{color:var(--blue)}.hero h2 .o{color:var(--orange)}
+.hero .tag{font:600 32px/1 var(--hand);color:var(--pink);margin-top:10px;display:block;transform:rotate(-3deg)}
+.hero p{font-size:17px;margin:18px 0 0;max-width:52ch;color:#3E3A36}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.facts span{font:600 13px var(--body);padding:6px 12px;border-radius:999px;background:#fff;border:1.5px solid #F3D9B4}
+.hero .main{border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(120,70,20,.55);cursor:zoom-in}
+.chap{margin-top:clamp(56px,7vw,88px)}
+.chap-h{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.chap-h .n{font:900 52px/.8 var(--display);font-stretch:62%;color:var(--orange)}
+.chap-h h3{font:900 clamp(28px,3.4vw,42px)/1 var(--display);font-stretch:112%;letter-spacing:-.02em}
+.chap-h p{flex-basis:100%;margin:6px 0 0;color:#5B5249;max-width:64ch}
+.shots{display:grid;gap:16px}
+.shots.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.shots.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.shots.c2,.shots.c3{grid-template-columns:1fr}}
+.shot{margin:0;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 18px 40px -28px rgba(120,70,20,.6);cursor:zoom-in}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.shot:hover img{transform:scale(1.03)}
+.shot figcaption{font-size:13px;color:#6B6157;padding:10px 14px;background:#fff}
+.sw{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.sw div{display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:6px 14px 6px 6px;font:600 13px var(--body)}
+.sw i{width:26px;height:26px;border-radius:50%}
+.reveal{opacity:1}
+.js .reveal .shot{transition:transform .6s ease}
+.js .reveal:not(.in) .shot{transform:translateY(10px)}
+@media (prefers-reduced-motion: reduce){.js .reveal .shot{transition:none;transform:none}}
+
+
+/* ===== Finance app ===== */
+.fin{background:#F3F4FF;padding:clamp(56px,8vw,96px) 0;position:relative;overflow:hidden}
+.fin::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:#2A00A0;opacity:.08;top:-200px;left:-160px}
+.fin .wrap{position:relative}
+.fin .hero h2{color:#2A00A0;font-size:clamp(40px,5vw,72px);font-stretch:100%;overflow-wrap:anywhere}
+.fin .hero h2 .b2{color:#1877F2}
+.fin .hero .tag{color:#1877F2}
+.fin .hero p{color:#3B3F5C}
+.fin .facts span{border-color:#D6D9FF}
+.fin .chap-h .n{color:#1877F2}
+.fin .chap-h p{color:#4A4E6B}
+.fin .shot{box-shadow:0 18px 40px -28px rgba(42,0,160,.55)}
+.fin .hero .main{box-shadow:0 30px 60px -30px rgba(42,0,160,.6)}
+.split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:860px){.split{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:18px;padding:20px 22px;border:1px solid #E1E3FF}
+.card .k{font:700 11px var(--body);letter-spacing:.14em;text-transform:uppercase;color:#1877F2}
+.card h4{font:800 20px/1.2 var(--display);margin:6px 0 8px;color:#2A00A0}
+.card p,.card li{margin:0;color:#4A4E6B;font-size:15px}
+.card ul{margin:0;padding-left:18px}
+
+
+/* ===== Furniture website ===== */
+.urb{background:#EFE9E1;padding:clamp(56px,8vw,96px) 0;position:relative;overflow:hidden}
+.urb .hero h2{color:#3B332B;font-size:clamp(40px,5vw,72px);font-stretch:100%}
+.urb .hero h2 .o2{color:#FF5C00}
+.urb .hero .tag{color:#92836E}
+.urb .hero p{color:#4D443A}
+.urb .facts span{border-color:#DDC9AB}
+.urb .chap-h .n{color:#FF5C00}
+.urb .chap-h p{color:#5C5246}
+.urb .shot{box-shadow:0 18px 40px -28px rgba(80,60,40,.6)}
+.browser{border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -30px rgba(80,60,40,.6);border:1px solid #DDC9AB}
+.browser .chrome{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#F7F2EB;border-bottom:1px solid #E8DCCB}
+.browser .chrome i{width:11px;height:11px;border-radius:50%;background:#E0D3C1}
+.browser .chrome i:nth-child(1){background:#FF6159}.browser .chrome i:nth-child(2){background:#FFBD2E}.browser .chrome i:nth-child(3){background:#28C941}
+.browser .chrome span{margin-left:10px;flex:1;text-align:center;font:500 12px var(--body);color:#92836E;background:#fff;border-radius:6px;padding:4px 10px}
+.browser .view{max-height:min(640px,75vh);overflow-y:auto;overscroll-behavior:contain}
+.browser .view img{width:100%;height:auto}
+.hint{font:600 13px var(--body);color:#92836E;margin-top:10px;text-align:center}
+
+
+/* ===== Burger King ===== */
+.bk{background:#2A0C0C;color:#FBEBD6;padding:clamp(56px,8vw,96px) 0;position:relative;overflow:hidden}
+.bk::before{content:"";position:absolute;inset:auto -10% -40% auto;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,#F9AD3F55,transparent 65%)}
+.bk .wrap{position:relative}
+.bk .kicker{color:#E8A96A}
+.bk .hero h2{color:#FBEBD6;font-size:clamp(44px,6vw,88px)}
+.bk .hero h2 .y{color:#F9AD3F}
+.bk .hero .tag{color:#F9AD3F}
+.bk .hero p{color:#E9D3BC}
+.bk .facts span{background:#3A1414;border-color:#5A2222;color:#FBEBD6}
+.bk .chap-h h3{color:#FBEBD6}
+.bk .chap-h .n{color:#F9AD3F}
+.bk .chap-h p{color:#D8BFA6}
+.bk .shot{background:#3A1414;box-shadow:0 22px 44px -26px rgba(0,0,0,.8)}
+.bk .sw div{background:#3A1414;color:#FBEBD6}
+.bk .next button{background:#F9AD3F;color:#2A0C0C}
+
+
+/* ===== Agoda ===== */
+.ag{background:#EEF3FB;padding:clamp(56px,8vw,96px) 0;position:relative;overflow:hidden}
+.ag::before{content:"";position:absolute;width:560px;height:560px;border-radius:50%;background:#27A9E1;opacity:.12;top:-220px;right:-160px}
+.ag .wrap{position:relative}
+.ag .hero h2{color:#262262;font-size:clamp(44px,6vw,88px)}
+.ag .hero h2 .c{color:#27A9E1}
+.ag .hero .tag{color:#27A9E1}
+.ag .hero p{color:#3A3F5C}
+.ag .facts span{border-color:#CFDDF2}
+.ag .chap-h .n{color:#27A9E1}
+.ag .chap-h p{color:#4A506E}
+.ag .shot{box-shadow:0 18px 40px -28px rgba(38,34,98,.55)}
+.ag .next button{background:#262262}
+.qk{background:#F1F8F6;padding:clamp(56px,8vw,96px) 0;position:relative;overflow:hidden}
+.qk::before{content:"";position:absolute;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,#31F5DA 0,#24B79A 45%,transparent 70%);opacity:.18;top:-260px;right:-200px}
+.qk .wrap{position:relative}
+.qk .hero h2{color:#4C4C4C;font-size:clamp(48px,7vw,104px)}
+.qk .hero h2 .c{color:#24B79A}
+.qk .hero .tag{color:#1D4BEB}
+.qk .hero p{color:#2F3B3A}
+.qk .facts span{border-color:#CDE9E2}
+.qk .chap-h .n{color:#24B79A}
+.qk .chap-h p{color:#465453}
+.qk .shot{box-shadow:0 18px 40px -28px rgba(7,18,58,.55)}
+.qk .hero .main{box-shadow:0 30px 60px -30px rgba(7,18,58,.7)}
+.qk .next button{background:#07123A}
+.qk .badge{display:inline-block;font:700 12px var(--body);letter-spacing:.12em;text-transform:uppercase;background:#07123A;color:#31F5DA;padding:6px 12px;border-radius:999px;margin-bottom:14px}
+.qk .sub{font:700 13px var(--body);letter-spacing:.1em;text-transform:uppercase;color:#1a9e86;margin:26px 0 12px}
+.msheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.mcard{margin:0;background:radial-gradient(circle at 50% 35%,#ffffff 0,#E3F5F0 75%);border-radius:20px;padding:16px 10px 12px;text-align:center;cursor:zoom-in}
+.mcard img{height:170px;width:100%;object-fit:contain;filter:drop-shadow(0 12px 14px rgba(7,18,58,.18))}
+.mcard figcaption{font:700 13px var(--body);color:#07123A;margin-top:8px}
+.mcard small{display:block;font:500 12px var(--body);color:#5b6b69;margin-top:2px}
+.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.pair{display:flex;align-items:center;justify-content:center;gap:6px;background:radial-gradient(circle at 50% 40%,#4A5A62 0,#33424A 80%);border-radius:20px;padding:14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.pair img{height:150px;width:44%;object-fit:contain}
+.pair span{font:800 20px var(--body);color:#31F5DA}
+.strip{overflow-x:auto;border-radius:18px;background:#fff;box-shadow:0 18px 40px -28px rgba(7,18,58,.55);scrollbar-width:thin}
+.strip img{display:block;height:clamp(260px,34vw,440px);width:auto;max-width:none;cursor:zoom-in}
+.strip.tall img{height:clamp(320px,42vw,560px)}
+.strip-cap{font:600 14px var(--body);color:#465453;margin:10px 2px 22px}
+.posts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (max-width:760px){.posts{grid-template-columns:1fr 1fr}}
+.lh{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+@media (max-width:760px){.lh{grid-template-columns:1fr 1fr}}
+.og{background:#FFF6E3;padding:clamp(56px,8vw,96px) 0;position:relative;overflow:hidden}
+.og::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:#FF7B22;opacity:.1;top:-200px;right:-150px}
+.og .wrap{position:relative}
+.og .hero h2{color:#E8571A;font-size:clamp(44px,6vw,88px)}
+.og .hero h2 .c{color:#F44D5D}
+.og .hero .tag{color:#E8571A}
+.og .hero p{color:#5A4632}
+.og .facts span{border-color:#F3DDAE}
+.og .chap-h .n{color:#FF7B22}
+.og .chap-h p{color:#6B5640}
+.og .shot{box-shadow:0 18px 40px -28px rgba(200,100,20,.6)}
+.og .next button{background:#E8571A}
+.mg{background:#FBF0EF;padding:clamp(56px,8vw,96px) 0;position:relative;overflow:hidden}
+.mg::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:#D3171E;opacity:.08;top:-200px;right:-150px}
+.mg .wrap{position:relative}
+.mg .hero h2{color:#5A0A0E;font-size:clamp(44px,6vw,88px)}
+.mg .hero h2 .c{color:#D3171E}
+.mg .hero .tag{color:#D3171E}
+.mg .hero p{color:#4A2B2C}
+.mg .facts span{border-color:#EFCFCD}
+.mg .chap-h .n{color:#D3171E}
+.mg .chap-h p{color:#5E3F40}
+.mg .shot{background:#1a0506;box-shadow:0 18px 40px -28px rgba(90,10,14,.65)}
+.mg .hero .main{max-width:440px;justify-self:center}
+.mg .next button{background:#5A0A0E}
+.tl{background:#F8F0EE;padding:clamp(56px,8vw,96px) 0;position:relative;overflow:hidden}
+.tl::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:#991A37;opacity:.07;top:-200px;right:-150px}
+.tl .wrap{position:relative}
+.tl .hero h2{color:#991A37;font-size:clamp(44px,6vw,88px)}
+.tl .hero h2 .c{color:#8C7462}
+.tl .hero .tag{color:#991A37}
+.tl .hero p{color:#4A3436}
+.tl .facts span{border-color:#EBD3CE}
+.tl .chap-h .n{color:#991A37}
+.tl .chap-h p{color:#5E4648}
+.tl .shot{box-shadow:0 18px 40px -28px rgba(110,20,40,.55)}
+.tl .next button{background:#991A37}
+.sm{background:#EEF6F3;padding:clamp(56px,8vw,96px) 0;position:relative;overflow:hidden}
+.sm::before{content:"";position:absolute;width:560px;height:560px;border-radius:50%;background:#1FA37A;opacity:.08;top:-220px;right:-160px}
+.sm .wrap{position:relative}
+.sm .hero h2{color:#0E2A24;font-size:clamp(44px,6vw,88px)}
+.sm .hero h2 .c{color:#1FA37A}
+.sm .hero .tag{color:#1FA37A}
+.sm .hero p{color:#2E4741}
+.sm .facts span{border-color:#CFE5DD}
+.sm .chap-h .n{color:#1FA37A}
+.sm .chap-h p{color:#40574F}
+.sm .shot{box-shadow:0 18px 40px -28px rgba(14,42,36,.55)}
+.sm .sub{font:700 12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:#1F7A5E;margin:26px 0 12px}
+.sm .chap-h+.sub{margin-top:6px}
+.sm .stories{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.sm .bnrs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.sm .bnrs .bn{margin:0;background:#fff;border-radius:14px;overflow:hidden}
+.sm .bnrs .bn img{display:block;width:100%;height:auto}
+.sm .bnrs .bn figcaption{font:600 12px var(--body);color:#5A6E68;padding:8px 12px}
+.sm .next button{background:#0E2A24}
+@media (max-width:760px){.sm .stories{grid-template-columns:repeat(2,minmax(0,1fr))}.sm .bnrs{grid-template-columns:1fr}}
+.kf{background:#F6EDE2;padding:clamp(56px,8vw,96px) 0;position:relative;overflow:hidden}
+.kf::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:#7D3A29;opacity:.08;top:-200px;right:-150px}
+.kf .wrap{position:relative}
+.kf .hero h2{color:#543C18;font-size:clamp(44px,6vw,88px)}
+.kf .hero h2 .c{color:#B0652E}
+.kf .hero .tag{color:#B0652E}
+.kf .hero p{color:#4D3E2C}
+.kf .facts span{border-color:#E6D5BD}
+.kf .chap-h .n{color:#B0652E}
+.kf .chap-h p{color:#5E4D38}
+.kf .shot{box-shadow:0 18px 40px -28px rgba(84,60,24,.6)}
+.kf .next button{background:#543C18}
+
+footer{background:var(--ink);color:#F4F3EF;padding:clamp(56px,8vw,96px) 0 34px}
+footer h2{font:900 clamp(56px,10vw,150px)/.82 var(--display);font-stretch:62%}
+footer h2 span{background:linear-gradient(100deg,#24B79A,#407CDC,#E8429A);-webkit-background-clip:text;background-clip:text;color:transparent}
+footer .lnk{background:#F4F3EF;color:var(--ink)}
+footer .lnk.ghost{background:transparent;color:#F4F3EF;border-color:#F4F3EF}
+footer small{display:block;margin-top:40px;font-size:12px;opacity:.55}
+
+.lb{position:fixed;inset:0;z-index:100;background:rgba(8,10,12,.94);display:none;align-items:center;justify-content:center;padding:56px 64px}
+.lb.open{display:flex}
+.lb img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:10px;object-fit:contain}
+.lb button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer}
+.lb .x{top:14px;right:14px}.lb .p{left:12px;top:50%}.lb .n{right:12px;top:50%}
+@media (max-width:600px){.lb{padding:56px 10px}.lb .p,.lb .n{top:auto;bottom:16px}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Main">
+  <div class="wrap">
+    <a class="mk" href="#top">CHETANYA<span>.</span></a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="cover" id="top">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <p class="kicker role">Graphic &amp; UI/UX Designer · New Delhi</p>
+      <h1>
+        <span class="word" style="display:block"><span>PORTFOLIO</span></span>
+      </h1>
+      <div class="who">
+        <div><b>Chetanya Sangwan</b>Brand · Packaging · Social · UI/UX</div>
+      </div>
+      <span class="hand">designs you want to hug ✦</span>
+    </div>
+    <div class="deck" id="deck" role="region" aria-roledescription="carousel" aria-label="Project overview">
+      <button class="dk" data-open="quikkred" aria-label="Open project 01, Quikkred"><img src="img/q_cover.webp" alt=""><span class="lab"><i>01</i>Quikkred</span></button>
+      <button class="dk" data-open="hugnfeel" aria-label="Open project 02, HUG N FEEL"><img src="img/h_poster.webp" alt=""><span class="lab"><i>02</i>HUG N FEEL</span></button>
+      <button class="dk" data-open="finance" aria-label="Open project 03, Finance App"><img src="img/f_cover.webp" alt=""><span class="lab"><i>03</i>Finance App</span></button>
+      <button class="dk" data-open="urbanblend" aria-label="Open project 04, Furniture Website"><img src="img/u_cover.webp" alt=""><span class="lab"><i>04</i>Furniture Website</span></button>
+      <button class="dk" data-open="burgerking" aria-label="Open project 05, Burger King"><img src="img/b_poster_mock.webp" alt=""><span class="lab"><i>05</i>Burger King</span></button>
+      <button class="dk" data-open="agoda" aria-label="Open project 06, Agoda"><img src="img/a_poster_mock.webp" alt=""><span class="lab"><i>06</i>Agoda</span></button>
+      <button class="dk" data-open="orange" aria-label="Open project 07, Orange Gift Box"><img src="img/o_mock.webp" alt=""><span class="lab"><i>07</i>Orange Gift Box</span></button>
+      <button class="dk fit" data-open="magazine" aria-label="Open project 08, Magazine Cover"><img src="img/m_cover.webp" alt=""><span class="lab"><i>08</i>Magazine Cover</span></button>
+      <button class="dk" data-open="timeless" aria-label="Open project 09, Timeless Jewels"><img src="img/j_mag.webp" alt=""><span class="lab"><i>09</i>Timeless Jewels</span></button>
+      <button class="dk" data-open="kuffi" aria-label="Open project 10, Kuffi Coffee"><img src="img/k_web.webp" alt=""><span class="lab"><i>10</i>Kuffi Coffee</span></button>
+      <button class="dk" data-open="social" aria-label="Open project 11, Social and Digital"><img src="img/sm_thumb.webp" alt=""><span class="lab"><i>11</i>Social &amp; Digital</span></button>
+      <div class="dots" role="tablist" aria-label="Choose project"><button type="button" role="tab" aria-label="Quikkred"></button><button type="button" role="tab" aria-label="HUG N FEEL"></button><button type="button" role="tab" aria-label="Finance App"></button><button type="button" role="tab" aria-label="Furniture Website"></button><button type="button" role="tab" aria-label="Burger King"></button><button type="button" role="tab" aria-label="Agoda"></button><button type="button" role="tab" aria-label="Orange Gift Box"></button><button type="button" role="tab" aria-label="Magazine Cover"></button><button type="button" role="tab" aria-label="Timeless Jewels"></button><button type="button" role="tab" aria-label="Kuffi Coffee"></button><button type="button" role="tab" aria-label="Social and Digital"></button></div>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true"><div>
+    <span>Brand identity</span><i>✦</i><span>Packaging</span><i>✦</i><span>Character design</span><i>✦</i><span>Social media</span><i>✦</i><span>Print</span><i>✦</i><span>Retail spaces</span><i>✦</i><span>UI/UX</span><i>✦</i>
+    <span>Brand identity</span><i>✦</i><span>Packaging</span><i>✦</i><span>Character design</span><i>✦</i><span>Social media</span><i>✦</i><span>Print</span><i>✦</i><span>Retail spaces</span><i>✦</i><span>UI/UX</span><i>✦</i>
+  </div></div>
+</header>
+
+<main>
+<section class="wrap intro" id="about">
+  <div class="about-l">
+    <figure class="pframe">
+      <span class="tape" aria-hidden="true"></span>
+      <div class="photo"><div class="clip"><img src="img/me_cartoon.webp" alt="3D cartoon of Chetanya waving hello, holding a sketchbook"></div></div>
+      <figcaption>hi, it's me ✦</figcaption>
+      <span class="nametag" aria-hidden="true"><small>my name is</small>Chetanya</span>
+    </figure>
+    <ul class="xp" aria-label="Experience">
+      <li class="now"><b>Fluxusforge</b><time>Apr 2026 – now</time><span>Graphic Designer</span></li>
+      <li><b>Layerance</b><time>Dec 2025 – Jan 2026</time><span>Graphic Design Intern</span></li>
+      <li><b>Cannac</b><time>May – Jun 2025</time><span>UI &amp; Design Intern</span></li>
+      <li><b>iCareHeal</b><time>May – Jun 2025</time><span>Graphic Design Intern</span></li>
+      <li><b>Corizo</b><time>Jul – Aug 2024</time><span>UI/UX Design Intern</span></li>
+      <li><b>Amity University</b><time>2022 – 2026</time><span>Bachelor's, Visual Communication</span></li>
+    </ul>
+  </div>
+  <div class="about-r">
+    <p class="kicker">About me</p>
+    <h2>Hi, I'm Chetanya.</h2>
+    <p>I'm a graphic and UI/UX designer in New Delhi with a Bachelor's in Visual Communication from Amity University. Since April 2026 I've been a Graphic Designer at Fluxusforge, designing for Quikkred, Quikkred Collect, Kredilo and Vikam: logos, mascots, campaigns, App Store screens and the coupon UI on the website and app.</p>
+    <p>Before that I interned at Layerance, Cannac, iCareHeal and Corizo, working on pitch decks, fashion layouts, social creatives and mobile app UI. I care about brands that look the same everywhere and screens that are easy to use.</p>
+    <div class="grid2">
+      <div><h3>What I do</h3><div class="tags"><span>Brand identity &amp; logos</span><span>Mascot &amp; character design</span><span>Social media &amp; campaigns</span><span>App Store screens</span><span>UI/UX: wireframes &amp; prototypes</span><span>Web &amp; app interfaces</span><span>Packaging</span><span>Pitch decks &amp; presentations</span><span>Print &amp; signage</span><span>Photo editing</span></div></div>
+      <div><h3>Tools</h3><div class="tags"><span>Figma</span><span>Adobe Photoshop</span><span>Adobe Illustrator</span><span>Adobe Premiere Pro</span><span>Adobe After Effects</span><span>Canva</span></div></div>
+    </div>
+    <div class="lnks"><a class="lnk" href="https://www.linkedin.com/in/chetanya-sangwan-65181924b" target="_blank" rel="noopener">LinkedIn ↗</a><a class="lnk ghost" href="https://www.behance.net/chetanyasangwan" target="_blank" rel="noopener">Behance ↗</a></div>
+  </div>
+</section>
+
+
+<section class="wrap work" id="work">
+  <div class="work-h">
+    <div><p class="kicker">Selected work</p><h2>Projects<sup id="pcount">10</sup></h2></div>
+    <p style="margin:0;color:var(--muted);max-width:36ch">Pick a project to open it. Each one opens on its own, so there's no long scrolling.</p>
+  </div>
+  <div class="pcards">
+    <button class="pcard" data-open="quikkred" aria-label="Open project 01, Quikkred">
+      <div class="thumb"><img src="img/q_cover.webp" alt=""></div>
+      <div class="body"><span class="num">01</span><span class="t">Quikkred <small style="font:700 11px var(--body);letter-spacing:.08em;color:#1a9e86;vertical-align:middle;margin-left:6px">MAJOR PROJECT</small></span><span class="d">Fintech brand identity · logo, mascot, coupons, signage, app, social, events</span><span class="go">View project <b>→</b></span></div>
+    </button>
+    <button class="pcard" data-open="hugnfeel" aria-label="Open project 02, HUG N FEEL">
+      <div class="thumb"><img src="img/h_logos.webp" alt=""></div>
+      <div class="body"><span class="num">02</span><span class="t">HUG N FEEL</span><span class="d">Toy brand rebranding · logo, print, social, merch, store</span><span class="go">View project <b>→</b></span></div>
+    </button>
+    <button class="pcard" data-open="finance" aria-label="Open project 03, Finance Management App">
+      <div class="thumb"><img src="img/f_cover.webp" alt=""></div>
+      <div class="body"><span class="num">03</span><span class="t">Finance Management App</span><span class="d">UI/UX case study · personas, flow, wireframes, hi-fi UI</span><span class="go">View project <b>→</b></span></div>
+    </button>
+
+    <button class="pcard" data-open="urbanblend" aria-label="Open project 04, Furniture Website">
+      <div class="thumb"><img src="img/u_cover.webp" alt=""></div>
+      <div class="body"><span class="num">04</span><span class="t">Furniture Website</span><span class="d">Website UI design · visual system, homepage, mockups</span><span class="go">View project <b>→</b></span></div>
+    </button>
+    <button class="pcard" data-open="burgerking" aria-label="Open project 05, Burger King Rebrand">
+      <div class="thumb"><img src="img/b_logo_red.webp" alt=""></div>
+      <div class="body"><span class="num">05</span><span class="t">Burger King Rebrand</span><span class="d">Rebranding concept · logo, poster, tri-fold menu</span><span class="go">View project <b>→</b></span></div>
+    </button>
+    <button class="pcard" data-open="agoda" aria-label="Open project 06, Agoda Rebrand">
+      <div class="thumb"><img src="img/a_logo.webp" alt=""></div>
+      <div class="body"><span class="num">06</span><span class="t">Agoda Rebrand</span><span class="d">Rebranding concept · logo, travel poster, brochures</span><span class="go">View project <b>→</b></span></div>
+    </button>
+    <button class="pcard" data-open="orange" aria-label="Open project 07, Orange Gift Box Packaging">
+      <div class="thumb"><img src="img/o_lid.webp" alt=""></div>
+      <div class="body"><span class="num">07</span><span class="t">Orange Gift Box</span><span class="d">Packaging design · citrus illustration, palette, insert card, mockup</span><span class="go">View project <b>→</b></span></div>
+    </button>
+    <button class="pcard" data-open="magazine" aria-label="Open project 08, Magazine Cover">
+      <div class="thumb"><img src="img/m_cover.webp" alt="" style="object-position:50% 0"></div>
+      <div class="body"><span class="num">08</span><span class="t">Magazine Cover</span><span class="d">Editorial design · masthead, cover lines, layout</span><span class="go">View project <b>→</b></span></div>
+    </button>
+    <button class="pcard" data-open="timeless" aria-label="Open project 09, Timeless Jewels">
+      <div class="thumb"><img src="img/j_logo.webp" alt="" style="object-position:50% 45%"></div>
+      <div class="body"><span class="num">09</span><span class="t">Timeless Jewels</span><span class="d">Jewellery brand · logo, print ads, magazine &amp; newspaper</span><span class="go">View project <b>→</b></span></div>
+    </button>
+    <button class="pcard" data-open="kuffi" aria-label="Open project 10, Kuffi Coffee">
+      <div class="thumb"><img src="img/k_logo.webp" alt=""></div>
+      <div class="body"><span class="num">10</span><span class="t">Kuffi Coffee</span><span class="d">Coffee branding · logo, stationery, website hero</span><span class="go">View project <b>→</b></span></div>
+    </button>
+    <button class="pcard" data-open="social" aria-label="Open project 11, Social and Digital">
+      <div class="thumb"><img src="img/sm_thumb.webp" alt=""></div>
+      <div class="body"><span class="num">11</span><span class="t">Social &amp; Digital</span><span class="d">5 brands · posts, carousels, stories, app screens, banners</span><span class="go">View project <b>→</b></span></div>
+    </button>
+  </div>
+</section>
+
+<div class="pbar" id="pbar" hidden>
+  <div class="wrap">
+    <button class="all" data-open="">← All projects</button>
+    <button data-open="quikkred">01 Quikkred</button>
+    <button data-open="hugnfeel">02 HUG N FEEL</button>
+    <button data-open="finance">03 Finance App</button>
+    <button data-open="urbanblend">04 Furniture Website</button>
+    <button data-open="burgerking">05 Burger King</button>
+    <button data-open="agoda">06 Agoda</button>
+    <button data-open="orange">07 Orange Box</button>
+    <button data-open="magazine">08 Magazine</button>
+    <button data-open="timeless">09 Timeless</button>
+    <button data-open="kuffi">10 Kuffi</button>
+    <button data-open="social">11 Social &amp; Digital</button>
+  </div>
+</div>
+<section class="qk proj" id="quikkred">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <span class="badge">Major project · 2026</span>
+        <p class="kicker">Project · Fintech brand identity</p>
+        <h2>Quik<span class="c">kred</span></h2>
+        <span class="tag">instant cash, when you need it</span>
+        <p>Quikkred is a digital lending app, a brand of Fluxusforge Private Limited. I built the brand end to end: the logo and colour system, a 3D mascot, the coupon and offer system, stationery and office signage, the Play Store screens, a steady stream of social posts and carousels, and on-ground event branding.</p>
+        <div class="facts"><span>Logo design</span><span>Colour system</span><span>3D mascot</span><span>Coupons &amp; offers</span><span>Letterhead</span><span>Wall signage</span><span>Play Store screens</span><span>Social &amp; carousels</span><span>Event branding</span></div>
+      </div>
+      <figure class="main shot" style="margin:0"><img src="img/q_cover.webp" alt="Quikkred logo with the 3D mascot" data-lb></figure>
+    </div>
+
+    <div class="chap reveal">
+      <div class="chap-h"><span class="n">01</span><h3>Logo</h3><p>A rising "A" peak that reads as growth and an upward arrow, filled with a green-to-blue gradient. The wordmark splits into charcoal "Quik" and teal "kred".</p></div>
+      <figure class="shot"><img src="img/q_logo.webp" alt="Quikkred logo on white" loading="lazy" data-lb></figure>
+      <div class="shots c2" style="margin-top:16px;grid-template-columns:1.8fr 1fr;align-items:start"><figure class="shot"><img src="img/q_logo_dark.webp" alt="Quikkred logo reversed on navy" loading="lazy" data-lb></figure><figure class="shot"><img src="img/q_icon.webp" alt="Quikkred app icon" loading="lazy" data-lb></figure></div>
+      <div class="sw"><div><i style="background:#25B181"></i>Brand green #25B181</div><div><i style="background:#24B79A"></i>Teal #24B79A</div><div><i style="background:#496BF9"></i>Royal blue #496BF9</div><div><i style="background:#07123A"></i>Navy #07123A</div><div><i style="background:#31F5DA"></i>Mint #31F5DA</div><div><i style="background:#4C4C4C"></i>Charcoal #4C4C4C</div></div>
+    </div>
+
+    <div class="chap reveal">
+      <div class="chap-h"><span class="n">02</span><h3>Mascot</h3><p>The logo's "A" turned into a character, with its own set of expressions for every kind of money moment. I drew it flat first, then built it out in glossy 3D.</p></div>
+      <p class="sub">Expression sheet</p>
+      <div class="msheet"><figure class="mcard"><img src="img/qm_happy.webp" alt="Mascot Hello" loading="lazy" data-lb><figcaption>Hello</figcaption><small>welcome, onboarding</small></figure><figure class="mcard"><img src="img/qm_excited.webp" alt="Mascot Excited" loading="lazy" data-lb><figcaption>Excited</figcaption><small>approvals, offers</small></figure><figure class="mcard"><img src="img/qm_sly.webp" alt="Mascot Sly" loading="lazy" data-lb><figcaption>Sly</figcaption><small>tips, smart moves</small></figure><figure class="mcard"><img src="img/qm_shocked.webp" alt="Mascot Shocked" loading="lazy" data-lb><figcaption>Shocked</figcaption><small>fraud alerts, myths</small></figure><figure class="mcard"><img src="img/qm_money.webp" alt="Mascot Money eyes" loading="lazy" data-lb><figcaption>Money eyes</figcaption><small>cashback, savings</small></figure><figure class="mcard"><img src="img/qm_gradient.webp" alt="Mascot Brand gradient" loading="lazy" data-lb><figcaption>Brand gradient</figcaption><small>hero and launch posts</small></figure></div>
+      <p class="sub">From flat to 3D</p>
+      <div class="pairs"><div class="pair"><img src="img/qf_excited.webp" alt="Flat excited" loading="lazy" data-lb><span>→</span><img src="img/qm_excited.webp" alt="3D excited" loading="lazy" data-lb></div><div class="pair"><img src="img/qf_sly.webp" alt="Flat sly" loading="lazy" data-lb><span>→</span><img src="img/qm_sly.webp" alt="3D sly" loading="lazy" data-lb></div><div class="pair"><img src="img/qf_shocked.webp" alt="Flat shocked" loading="lazy" data-lb><span>→</span><img src="img/qm_shocked.webp" alt="3D shocked" loading="lazy" data-lb></div><div class="pair"><img src="img/qf_money.webp" alt="Flat money" loading="lazy" data-lb><span>→</span><img src="img/qm_money.webp" alt="3D money" loading="lazy" data-lb></div></div>
+      <p class="sub">In action</p>
+      <div class="msheet"><figure class="mcard"><img src="img/qp_approved.webp" alt="Mascot Approved" loading="lazy" data-lb><figcaption>Approved</figcaption><small></small></figure><figure class="mcard"><img src="img/qp_phone.webp" alt="Mascot On the app" loading="lazy" data-lb><figcaption>On the app</figcaption><small></small></figure><figure class="mcard"><img src="img/qp_report.webp" alt="Mascot Credit report" loading="lazy" data-lb><figcaption>Credit report</figcaption><small></small></figure><figure class="mcard"><img src="img/qp_glasses.webp" alt="Mascot Smart choice" loading="lazy" data-lb><figcaption>Smart choice</figcaption><small></small></figure><figure class="mcard"><img src="img/qp_confused.webp" alt="Mascot Confused" loading="lazy" data-lb><figcaption>Confused</figcaption><small></small></figure></div>
+    </div>
+
+    <div class="chap reveal">
+      <div class="chap-h"><span class="n">03</span><h3>Coupons &amp; offers</h3><p>A coupon system that rewards good borrowers and brings them back: one offer, one number, one action, shown the same way in the app, on the website and in the offer kit.</p></div>
+      <figure class="shot"><img src="img/qc_cover.webp" alt="Coupons and Offers for Quikkred, cover" loading="lazy" data-lb></figure>
+      <div class="shots c2" style="margin-top:16px;align-items:start"><figure class="shot"><img src="img/qc_app.webp" alt="Coupon pop-up and flow inside the app" loading="lazy" data-lb></figure><figure class="shot"><img src="img/qc_kit.webp" alt="Offer kit placement in the app" loading="lazy" data-lb></figure></div>
+      <div class="shots c2" style="margin-top:16px;align-items:start"><figure class="shot"><img src="img/qc_web.webp" alt="Coupon strip and pop-up on the website" loading="lazy" data-lb></figure><figure class="shot"><img src="img/qc_rules.webp" alt="Offer rules and colour meaning" loading="lazy" data-lb></figure></div>
+    </div>
+
+    <div class="chap reveal">
+      <div class="chap-h"><span class="n">04</span><h3>Office wall signage</h3><p>The logo as raised 3D letters on the reception wall, in three versions: logo only, with the company line, and with the full address and contacts.</p></div>
+      <figure class="shot"><img src="img/q_wall1.webp" alt="Quikkred logo on the reception wall" loading="lazy" data-lb></figure>
+      <div class="shots c2" style="margin-top:16px"><figure class="shot"><img src="img/q_wall2.webp" alt="Wall logo with company line" loading="lazy" data-lb></figure><figure class="shot"><img src="img/q_wall3.webp" alt="Wall logo with address and contacts" loading="lazy" data-lb></figure></div>
+    </div>
+
+    <div class="chap reveal">
+      <div class="chap-h"><span class="n">05</span><h3>Play Store app screens</h3><p>Eight store screenshots that walk through the whole app, from the welcome screen and OTP sign-in through e-KYC, approval and support to loan tracking and the home dashboard. Scroll sideways to see the full set.</p></div>
+      <div class="strip tall"><img src="img/q_app.webp" alt="Eight Quikkred Play Store screenshots, from Welcome to Quikkred to Your Loan Dashboard" loading="lazy" data-lb></div>
+    </div>
+
+    <div class="chap reveal">
+      <div class="chap-h"><span class="n">06</span><h3>Social media posts</h3><p>Single posts for Instagram and LinkedIn: one headline, one benefit and the mascot or a real-life scene, with the same footer bar and call to action on every post so the feed reads as one brand.</p></div>
+      <div class="posts"><figure class="shot"><img src="img/q_post1.webp" alt="Quikkred post: Fast, Simple, Hassle-Free" loading="lazy" data-lb></figure><figure class="shot"><img src="img/q_post2.webp" alt="Quikkred post: Stuck in Paperwork? (dark)" loading="lazy" data-lb></figure><figure class="shot"><img src="img/q_post3.webp" alt="Quikkred post: Stuck in Paperwork? (light)" loading="lazy" data-lb></figure><figure class="shot"><img src="img/q_post4.webp" alt="Quikkred post: Upgrade your AC with Quikkred" loading="lazy" data-lb></figure><figure class="shot"><img src="img/q_post5.webp" alt="Quikkred post: Avoiding bills doesn’t make them disappear" loading="lazy" data-lb></figure><figure class="shot"><img src="img/q_post6.webp" alt="Quikkred post: Your financial journey, a tap away" loading="lazy" data-lb></figure><figure class="shot"><img src="img/q_post7.webp" alt="Quikkred post: Make borrowing simple &amp; clear" loading="lazy" data-lb></figure><figure class="shot"><img src="img/q_post8.webp" alt="Quikkred post: Official launch: Quikkred Uplift" loading="lazy" data-lb></figure></div>
+    </div>
+
+    <div class="chap reveal">
+      <div class="chap-h"><span class="n">07</span><h3>Carousels</h3><p>Five-slide Instagram carousels designed as one long canvas, so the artwork flows across every swipe. Scroll each strip sideways to read it the way it plays on the phone.</p></div>
+      <div class="strip"><img src="img/q_car_steps.webp" alt="Carousel: 3 Steps to Instant Money" loading="lazy" data-lb></div><p class="strip-cap"><b>3 Steps to Instant Money</b> · Apply, fill details, get funds: one swipeable how-to.</p>
+      <div class="strip"><img src="img/q_car_salary.webp" alt="Carousel: Salary Delayed, Bills Due" loading="lazy" data-lb></div><p class="strip-cap"><b>Salary Delayed, Bills Due</b> · A problem-to-solution story told across five slides.</p>
+      <div class="strip"><img src="img/q_car_credit.webp" alt="Carousel: Your Credit Score is Your Financial Fingerprint" loading="lazy" data-lb></div><p class="strip-cap"><b>Your Credit Score is Your Financial Fingerprint</b> · One continuous road map from Poor to Excellent.</p>
+      <div class="strip"><img src="img/q_car_loan.webp" alt="Carousel: Which loan should you take, and when?" loading="lazy" data-lb></div><p class="strip-cap"><b>Which loan should you take, and when?</b> · A guide that matches each life situation to a loan.</p>
+    </div>
+
+    <div class="chap reveal">
+      <div class="chap-h"><span class="n">08</span><h3>On-ground event branding</h3><p>A brand booth for a Quikkred open-air event: a selfie frame joined to an arch that reads "Your gateway to prosperity", a wavy selfie frame, a "Plan smart. Live easy." walk-through arch, a ground sign and a life-size mascot. Everything uses the brand green, royal blue and the real logo, so the booth feels like the app.</p></div>
+      <figure class="shot" style="max-width:760px;margin-inline:auto"><img src="img/qe_final.webp" alt="Final Quikkred event booth: green selfie frame with a blue arch, wavy selfie frame, walk-through arch, ground sign and the 3D mascot on a lawn" loading="lazy" data-lb></figure>
+      <p class="sub">The making</p>
+      <div class="shots c2" style="align-items:start">
+        <figure class="shot"><img src="img/qe_concept.webp" alt="Step 1: concept mockup of the booth in two scenes" loading="lazy" data-lb><figcaption><b>1 · Concept.</b> I picked a direction from event references and mocked up the booth in a real park to test scale, colour and how people would use the frames.</figcaption></figure>
+        <div class="shots">
+          <figure class="shot"><img src="img/qe_print.webp" alt="Step 2: flat print artworks for the selfie frame and arch, wavy frame, walk-through arch and ground sign" loading="lazy" data-lb><figcaption><b>2 · Print artwork.</b> Each piece rebuilt flat in Figma at 1px = 1mm, with live text and the vector logo, ready for the printer.</figcaption></figure>
+          <figure class="shot"><img src="img/qe_logofix.webp" alt="Step 4: logos before and after, AI-drawn icon on the left and the real Quikkred icon on the right" loading="lazy" data-lb><figcaption><b>3 · Final scene &amp; 4. Logo check.</b> I recomposed the scene so everything sits centred with people in the right perspective, then upscaled it to 4K. The AI had redrawn the logo icon, so I swapped in the real Quikkred mark on all three logos (left: before, right: after).</figcaption></figure>
+        </div>
+      </div>
+    </div>
+    <div class="next"><button data-open="hugnfeel">Next project: HUG N FEEL →</button></div>
+  </div>
+</section>
+
+<section class="hnf proj" id="hugnfeel">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <p class="kicker">Project · Brand rebranding</p>
+        <h2><span class="p">HUG</span> <span class="b">N</span><br><span class="o">FEEL</span></h2>
+        <span class="tag">feel the happiness</span>
+        <p>A rebrand for a soft-toy brand made in India. A bubbly, hand-drawn wordmark, a candy pastel palette and a cast of plush characters (bunny, pumpkin bear and a crowned capybara) carried across print, social, merch and a full retail store.</p>
+        <div class="facts"><span>Logo system</span><span>Brochure</span><span>Social</span><span>Standees &amp; poster</span><span>Merch</span><span>Store &amp; wall graphics</span></div>
+      </div>
+      <figure class="main shot" style="margin:0"><img src="img/h_logos.webp" alt="HUG N FEEL logo system" data-lb></figure>
+    </div>
+
+    <div class="chap reveal">
+      <div class="chap-h"><span class="n">01</span><h3>Logo system &amp; characters</h3><p>A glossy 3D wordmark for hero moments, an outline version, flat one-colour lockups in pink, blue and orange, and the plush cast rendered in soft 3D.</p></div>
+      <figure class="shot"><img src="img/h_logos.webp" alt="HUG N FEEL logo in glossy, outline and three flat colours" data-lb></figure>
+      <figure class="shot" style="margin-top:16px"><img src="img/h_toys.webp" alt="3D plush characters: bunny, pumpkin bear and crowned capybara, with the brochure" loading="lazy" data-lb></figure>
+      <div class="sw"><div><i style="background:#E8429A"></i>Bubblegum pink</div><div><i style="background:#2F9BDB"></i>Sky blue</div><div><i style="background:#F2872E"></i>Marmalade orange</div><div><i style="background:#F8D96B"></i>Butter yellow</div></div>
+    </div>
+
+    <div class="chap reveal">
+      <div class="chap-h"><span class="n">02</span><h3>Brochure</h3><p>A tri-fold with the brand story, featured toys, parent reviews, safety notes and a QR code to shop.</p></div>
+      <div class="shots"><figure class="shot"><img src="img/h_broch1.webp" alt="Brochure outer spread" loading="lazy" data-lb></figure><figure class="shot"><img src="img/h_broch2.webp" alt="Brochure inner spread" loading="lazy" data-lb></figure></div>
+    </div>
+
+    <div class="chap reveal">
+      <div class="chap-h"><span class="n">03</span><h3>Social launch</h3><p>Grand opening, hiring and coming-soon posts that keep the characters front and centre.</p></div>
+      <figure class="shot"><img src="img/h_insta.webp" alt="Instagram posts: Grand Opening, Hiring, Coming Soon" loading="lazy" data-lb></figure>
+    </div>
+
+    <div class="chap reveal">
+      <div class="chap-h"><span class="n">04</span><h3>Poster &amp; standees</h3><p>A spring-collection poster and roll-up standees in two colourways.</p></div>
+      <div class="shots c2"><figure class="shot"><img src="img/h_poster.webp" alt="Spring collection poster" loading="lazy" data-lb></figure><figure class="shot"><img src="img/h_standee.webp" alt="Orange roll-up standee in a lobby" loading="lazy" data-lb></figure></div>
+      <div class="shots c2" style="margin-top:16px"><figure class="shot"><img src="img/h_flats.webp" alt="Standee artwork in blue and orange" loading="lazy" data-lb></figure><figure class="shot"><img src="img/h_standee2.webp" alt="Blue roll-up standee in a lobby" loading="lazy" data-lb></figure></div>
+    </div>
+
+    <div class="chap reveal">
+      <div class="chap-h"><span class="n">05</span><h3>Merch</h3><p>Shopping bags, mugs and embroidered bucket hats.</p></div>
+      <div class="shots c2"><figure class="shot"><img src="img/h_bags.webp" alt="Peach and blue shopping bags" loading="lazy" data-lb></figure><figure class="shot"><img src="img/h_mugs.webp" alt="HUG N FEEL mugs" loading="lazy" data-lb></figure></div>
+      <figure class="shot" style="margin-top:16px"><img src="img/h_hat.webp" alt="Embroidered bucket hats" loading="lazy" data-lb></figure>
+    </div>
+
+    <div class="chap reveal">
+      <div class="chap-h"><span class="n">06</span><h3>Store &amp; wall graphics</h3><p>An isometric store concept with a 3D logo, rainbow and toy shelves, plus a cut-out wall graphic where a flower character welcomes kids in.</p></div>
+      <div class="shots c2"><figure class="shot"><img src="img/h_store.webp" alt="Isometric HUG N FEEL store" loading="lazy" data-lb></figure>
+        <div class="shots"><figure class="shot"><img src="img/h_wall.webp" alt="Wall graphic artwork" loading="lazy" data-lb></figure><figure class="shot"><img src="img/h_room.webp" alt="Wall graphic installed in a room" loading="lazy" data-lb></figure></div></div>
+    </div>
+    <div class="next"><button data-open="finance">Next project: Finance App →</button></div>
+  </div>
+</section>
+<section class="fin proj" id="finance">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <p class="kicker">Project · UI/UX case study · 2024</p>
+        <h2>Finance <span class="b2">Management</span> App</h2>
+        <span class="tag">monitor &amp; improve your finances</span>
+        <p>A mobile app that makes personal finance feel simple: track spending, set budgets, save towards goals and see where your money goes, in a calm blue-and-white interface built for trust.</p>
+        <div class="facts"><span>Research &amp; personas</span><span>User flow</span><span>Wireframes</span><span>Visual system</span><span>Hi-fi UI</span><span>Figma</span></div>
+      </div>
+      <figure class="main shot" style="margin:0"><img src="img/f_cover.webp" alt="Finance Management App cover with phone mockup" data-lb></figure>
+    </div>
+
+    <div class="chap reveal">
+      <div class="chap-h"><span class="n">01</span><h3>The brief</h3></div>
+      <div class="split">
+        <div class="card"><span class="k">Challenge</span><h4>Money feels overwhelming</h4><p>Many people lack visibility into their spending and find finance tools too complex, so they struggle to make informed decisions.</p></div>
+        <div class="card"><span class="k">Purpose</span><h4>One simple home for money</h4><p>Give users the tools to monitor spending, create budgets and reach financial goals without effort.</p></div>
+        <div class="card"><span class="k">Solution</span><h4>Five core features</h4><ul><li>Automatic expense tracking</li><li>Budgets with visual trackers</li><li>Savings &amp; debt goals</li><li>Spending insights</li><li>Smart reminders</li></ul></div>
+      </div>
+    </div>
+
+    <div class="chap reveal">
+      <div class="chap-h"><span class="n">02</span><h3>User personas</h3><p>Two young users who want to save consistently but don't trust or understand most money apps.</p></div>
+      <div class="shots c2"><figure class="shot"><img src="img/f_persona1.webp" alt="Persona: Jayden, 25, brand designer" loading="lazy" data-lb></figure><figure class="shot"><img src="img/f_persona2.webp" alt="Persona: Deborah, 23, student" loading="lazy" data-lb></figure></div>
+    </div>
+
+    <div class="chap reveal">
+      <div class="chap-h"><span class="n">03</span><h3>User flow &amp; wireframes</h3><p>From onboarding to home, wallet, transactions and account settings, sketched on paper before going digital.</p></div>
+      <div class="shots c2"><figure class="shot"><img src="img/f_flow.webp" alt="App user flow diagram" loading="lazy" data-lb></figure><figure class="shot"><img src="img/f_wire.webp" alt="Hand-drawn wireframe sketches" loading="lazy" data-lb></figure></div>
+    </div>
+
+    <div class="chap reveal">
+      <div class="chap-h"><span class="n">04</span><h3>Visual system</h3><p>Blue for trust and action, white for clarity, set in Sora for a modern, legible voice.</p></div>
+      <div class="shots c2" style="align-items:start"><figure class="shot"><img src="img/f_palette.webp" alt="Colour palette and Sora typography" loading="lazy" data-lb></figure>
+        <div class="sw" style="margin:0;align-content:start"><div><i style="background:#FFFFFF;border:1px solid #ddd"></i>#FFFFFF</div><div><i style="background:#1877F2"></i>#1877F2</div><div><i style="background:#0240DE"></i>#0240DE</div><div><i style="background:#000"></i>#000000</div></div></div>
+    </div>
+
+    <div class="chap reveal">
+      <div class="chap-h"><span class="n">05</span><h3>High-fidelity UI</h3><p>Onboarding, sign up, sign in, OTP verification, savings plans, investment offers and virtual cards.</p></div>
+      <figure class="shot"><img src="img/f_hifi.webp" alt="High-fidelity app screens" loading="lazy" data-lb></figure>
+      <figure class="shot" style="margin-top:16px"><img src="img/f_end.webp" alt="Final home screen mockups" loading="lazy" data-lb></figure>
+    </div>
+    <div class="next"><button data-open="urbanblend">Next project: Furniture Website →</button></div>
+  </div>
+</section>
+<section class="urb proj" id="urbanblend">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <p class="kicker">Project · Website UI design · 2025</p>
+        <h2>Urbanblend <span class="o2">Furniture</span> Website</h2>
+        <span class="tag">minimalistic &amp; modern</span>
+        <p>A website for a furniture brand that wants homes to feel calm and modern. Warm neutrals, big interior photography and an orange accent guide visitors from inspiration to best-sellers to checkout.</p>
+        <div class="facts"><span>Web UI</span><span>Visual system</span><span>Landing page</span><span>Product cards</span><span>Figma</span></div>
+      </div>
+      <figure class="main shot" style="margin:0"><img src="img/u_cover.webp" alt="Furniture website on a laptop mockup" data-lb></figure>
+    </div>
+
+    <div class="chap reveal">
+      <div class="chap-h"><span class="n">01</span><h3>Visual system</h3><p>Beige and taupe for warmth, white for clarity and orange for action, set in Alegreya Sans for an elegant but friendly voice.</p></div>
+      <div class="shots c2" style="align-items:start"><figure class="shot"><img src="img/u_palette.webp" alt="Colour palette and Alegreya Sans typography" loading="lazy" data-lb></figure>
+        <div class="sw" style="margin:0;align-content:start"><div><i style="background:#FFFFFF;border:1px solid #ddd"></i>#FFFFFF</div><div><i style="background:#FF5C00"></i>#FF5C00</div><div><i style="background:#DDC9AB"></i>#DDC9AB</div><div><i style="background:#92836E"></i>#92836E</div></div></div>
+    </div>
+
+    <div class="chap reveal">
+      <div class="chap-h"><span class="n">02</span><h3>The full homepage</h3><p>Hero with search, why-choose-us, best-sellers by category, experience stats, testimonials and footer. Scroll inside the window to browse it.</p></div>
+      <div class="browser">
+        <div class="chrome"><i></i><i></i><i></i><span>urbanblend.com</span></div>
+        <div class="view" tabindex="0" aria-label="Scrollable homepage design"><img src="img/u_page.webp" alt="Full Urbanblend homepage design" loading="lazy" data-lb></div>
+      </div>
+      <p class="hint">↕ Scroll inside the window · tap to view full size</p>
+    </div>
+
+    <div class="chap reveal">
+      <div class="chap-h"><span class="n">03</span><h3>In context</h3><p>The design on desktop and laptop screens.</p></div>
+      <div class="shots c2"><figure class="shot"><img src="img/u_laptops.webp" alt="Website on three laptops" loading="lazy" data-lb></figure><figure class="shot"><img src="img/u_end.webp" alt="Best-sellers page on a desktop monitor" loading="lazy" data-lb></figure></div>
+    </div>
+    <div class="next"><button data-open="burgerking">Next project: Burger King →</button></div>
+  </div>
+</section>
+<section class="bk proj" id="burgerking">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <p class="kicker">Project · Rebranding concept · 2024</p>
+        <h2>Burger <span class="y">King</span> Rebrand</h2>
+        <span class="tag">bold, hot &amp; hungry</span>
+        <p>A rebranding concept for Burger King: a new crowned "K" monogram, a flame-red and mustard palette, and print pieces that sell with big type and close-up food photography.</p>
+        <div class="facts"><span>Logo</span><span>Poster</span><span>Tri-fold menu</span><span>Mockups</span><span>Photoshop</span><span>Illustrator</span></div>
+      </div>
+      <figure class="main shot" style="margin:0"><img src="img/b_logo_red.webp" alt="Burger King crowned K monogram logo on red" data-lb></figure>
+    </div>
+
+    <div class="chap reveal">
+      <div class="chap-h"><span class="n">01</span><h3>New logo</h3><p>A rounded "K" inside a bun-shaped badge, topped with a crown, shown on the brand red and mustard.</p></div>
+      <div class="shots c2"><figure class="shot"><img src="img/b_logo_red.webp" alt="Logo on red" loading="lazy" data-lb></figure><figure class="shot"><img src="img/b_logo_yel.webp" alt="Logo on mustard yellow" loading="lazy" data-lb></figure></div>
+      <div class="sw"><div><i style="background:#A01D24"></i>Flame red</div><div><i style="background:#F9AD3F"></i>Mustard</div><div><i style="background:#FF6A13"></i>Fire orange</div><div><i style="background:#1A1A1A"></i>Charcoal</div></div>
+    </div>
+
+    <div class="chap reveal">
+      <div class="chap-h"><span class="n">02</span><h3>Fiery Chicken Burger poster</h3><p>Distressed slab type, flames and a ₹199 price burst, with a QR code offering 10% off the first order.</p></div>
+      <div class="shots c2" style="align-items:start"><figure class="shot"><img src="img/b_poster.webp" alt="Fiery Chicken Burger poster" loading="lazy" data-lb></figure><figure class="shot"><img src="img/b_poster_mock.webp" alt="Poster mockup leaning on an orange wall" loading="lazy" data-lb></figure></div>
+    </div>
+
+    <div class="chap reveal">
+      <div class="chap-h"><span class="n">03</span><h3>Tri-fold menu</h3><p>Outside: a "Have you tried our burger?" cover and a nutrition calculator that builds the burger layer by layer. Inside: fries, cheeseburger and cold drinks, each with its own colour panel.</p></div>
+      <div class="shots c2"><figure class="shot"><img src="img/b_tri1.webp" alt="Tri-fold outside: nutrition calculator" loading="lazy" data-lb></figure><figure class="shot"><img src="img/b_tri2.webp" alt="Tri-fold inside: fries, cheeseburger, cool drink" loading="lazy" data-lb></figure></div>
+      <div class="shots c2" style="margin-top:16px"><figure class="shot"><img src="img/b_mock1.webp" alt="Tri-fold mockup, outside" loading="lazy" data-lb></figure><figure class="shot"><img src="img/b_mock2.webp" alt="Tri-fold mockup, inside" loading="lazy" data-lb></figure></div>
+    </div>
+    <div class="next"><button data-open="agoda">Next project: Agoda →</button></div>
+  </div>
+</section>
+<section class="ag proj" id="agoda">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <p class="kicker">Project · Rebranding concept · 2024</p>
+        <h2>Agoda <span class="c">Rebrand</span></h2>
+        <span class="tag">travel, made easy</span>
+        <p>A rebranding concept for the travel booking platform: a new "A" monogram with a sky-blue swoosh, a navy and sky palette, and travel print that sells destinations with bold photography.</p>
+        <div class="facts"><span>Logo</span><span>Colour variants</span><span>Travel poster</span><span>Tri-fold brochures</span><span>Photoshop</span><span>Illustrator</span></div>
+      </div>
+      <figure class="main shot" style="margin:0"><img src="img/a_logo.webp" alt="New Agoda logo: A monogram with a sky-blue swoosh" data-lb></figure>
+    </div>
+
+    <div class="chap reveal">
+      <div class="chap-h"><span class="n">01</span><h3>Logo &amp; colour</h3><p>The monogram reversed out of navy and sky blue, the two core brand colours.</p></div>
+      <figure class="shot"><img src="img/a_variants.webp" alt="Logo reversed on navy and on sky blue" loading="lazy" data-lb></figure>
+      <div class="sw"><div><i style="background:#262262"></i>Navy</div><div><i style="background:#27A9E1"></i>Sky blue</div><div><i style="background:#2E3A91"></i>Royal</div><div><i style="background:#E4232B"></i>Pin red</div></div>
+    </div>
+
+    <div class="chap reveal">
+      <div class="chap-h"><span class="n">02</span><h3>"Around Bali" travel poster</h3><p>A plane flying through a giant location pin above an island, with the package price, inclusions and offer laid out underneath.</p></div>
+      <div class="shots c2" style="align-items:start"><figure class="shot"><img src="img/a_poster.webp" alt="Around Bali travel poster" loading="lazy" data-lb></figure><figure class="shot"><img src="img/a_poster_mock.webp" alt="Poster mockup" loading="lazy" data-lb></figure></div>
+    </div>
+
+    <div class="chap reveal">
+      <div class="chap-h"><span class="n">03</span><h3>Tri-fold brochures</h3><p>Two brochures for holiday and adventure packages: island travel, trekking and waterfall expeditions, with offers and contact details on every panel.</p></div>
+      <figure class="shot"><img src="img/a_broch_mock.webp" alt="Tri-fold brochure mockups" loading="lazy" data-lb></figure>
+      <figure class="shot" style="margin-top:16px"><img src="img/a_panels.webp" alt="Brochure panels laid flat" loading="lazy" data-lb></figure>
+    </div>
+    <div class="next"><button data-open="orange">Next project: Orange Gift Box →</button></div>
+  </div>
+</section>
+
+<section class="og proj" id="orange">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <p class="kicker">Project · Packaging design · 2025</p>
+        <h2>Orange <span class="c">Gift Box</span></h2>
+        <span class="tag">del hogar</span>
+        <p>Gift-box packaging for "del hogar", built around a flat citrus illustration: orange, lemon and grapefruit slices on a butter-yellow candy stripe. The lid carries the fruit badge and wordmark, and a card inside tells the story of the orange.</p>
+        <div class="facts"><span>Illustration</span><span>Box artwork</span><span>Insert card</span><span>Colour palette</span><span>Mockup</span><span>Illustrator</span><span>Photoshop</span></div>
+      </div>
+      <figure class="main shot" style="margin:0"><img src="img/o_lid.webp" alt="del hogar lid artwork: citrus slices badge on a yellow candy stripe" data-lb></figure>
+    </div>
+
+    <div class="chap reveal">
+      <div class="chap-h"><span class="n">01</span><h3>Colour palette</h3><p>Coral, sunshine and tangerine waves taken straight from the fruit, sitting on a soft cream and butter stripe.</p></div>
+      <figure class="shot"><img src="img/o_palette.webp" alt="Colour palette waves in coral, yellow and orange" loading="lazy" data-lb></figure>
+      <div class="sw"><div><i style="background:#F44D5D"></i>Coral</div><div><i style="background:#FED444"></i>Sunshine</div><div><i style="background:#FF7B22"></i>Tangerine</div><div><i style="background:#F8D56B"></i>Butter stripe</div></div>
+    </div>
+
+    <div class="chap reveal">
+      <div class="chap-h"><span class="n">02</span><h3>Inside card</h3><p>The first thing you see when the lid opens: the orange as a symbol of joy and warmth, set in a rounded, friendly type.</p></div>
+      <figure class="shot"><img src="img/o_card.webp" alt="Insert card with an orange illustration and a short story about the orange" loading="lazy" data-lb></figure>
+    </div>
+
+    <div class="chap reveal">
+      <div class="chap-h"><span class="n">03</span><h3>The box</h3><p>The open mailer box with its striped lining and insert card, next to the closed lid with the citrus badge and wordmark.</p></div>
+      <figure class="shot"><img src="img/o_mock.webp" alt="Gift box mockup: open box with insert card beside the closed lid" loading="lazy" data-lb></figure>
+    </div>
+    <div class="next"><button data-open="magazine">Next project: Magazine Cover →</button></div>
+  </div>
+</section>
+
+<section class="mg proj" id="magazine">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <p class="kicker">Project · Editorial design · 2024</p>
+        <h2>Magazine <span class="c">Cover</span></h2>
+        <span class="tag">fly high</span>
+        <p>A fashion magazine cover concept in red and deep wine. A classic serif masthead sits behind the subject, an oversized satin bow frames the portrait, and the cover lines are set in a light, condensed sans around the face.</p>
+        <div class="facts"><span>Cover layout</span><span>Masthead</span><span>Cover lines</span><span>Type hierarchy</span><span>Photoshop</span></div>
+      </div>
+      <figure class="main shot" style="margin:0"><img src="img/m_cover.webp" alt="Magazine cover: portrait with a red satin bow and cover lines" data-lb></figure>
+    </div>
+
+    <div class="chap reveal">
+      <div class="chap-h"><span class="n">01</span><h3>Masthead</h3><p>A high-contrast serif across the full width, with the bow layered over it for depth.</p></div>
+      <figure class="shot"><img src="img/m_mast.webp" alt="Masthead detail" loading="lazy" data-lb></figure>
+    </div>
+
+    <div class="chap reveal">
+      <div class="chap-h"><span class="n">02</span><h3>Cover lines</h3><p>Big blush headlines with small white decks under them, stacked to the left and right so the face stays clear.</p></div>
+      <div class="shots c2"><figure class="shot"><img src="img/m_lines1.webp" alt="Left cover lines: Body Politics" loading="lazy" data-lb></figure><figure class="shot"><img src="img/m_lines2.webp" alt="Right cover lines: Fly High" loading="lazy" data-lb></figure></div>
+    </div>
+    <div class="next"><button data-open="timeless">Next project: Timeless Jewels →</button></div>
+  </div>
+</section>
+
+<section class="tl proj" id="timeless">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <p class="kicker">Project · Brand &amp; print advertising · 2024</p>
+        <h2>Timeless <span class="c">Jewels</span></h2>
+        <span class="tag">elegance redefined</span>
+        <p>Identity and print ads for a fine-jewellery label. An infinity-heart monogram in deep wine sits over a classic serif wordmark, and the ads use soft, editorial photography with warm skin tones, gold pieces and quiet type.</p>
+        <div class="facts"><span>Logo</span><span>Print ads</span><span>Magazine placement</span><span>Newspaper placement</span><span>Photoshop</span></div>
+      </div>
+      <figure class="main shot" style="margin:0"><img src="img/j_logo.webp" alt="Timeless logo: infinity-heart monogram and serif wordmark on a blush seal" data-lb></figure>
+    </div>
+
+    <div class="chap reveal">
+      <div class="chap-h"><span class="n">01</span><h3>Print ads</h3><p>Two full-page ads: "Elegance Redefined" with a single statement ring, and a festive offer page with store and cashback details below the image.</p></div>
+      <div class="shots c2" style="align-items:start"><figure class="shot"><img src="img/j_ad1.webp" alt="Elegance Redefined ad with a pearl ring" loading="lazy" data-lb></figure><figure class="shot"><img src="img/j_ad2.webp" alt="Offer ad with gold earrings and rings" loading="lazy" data-lb></figure></div>
+      <div class="sw"><div><i style="background:#991A37"></i>Wine</div><div><i style="background:#ECD7D2"></i>Blush</div><div><i style="background:#8C7462"></i>Taupe</div></div>
+    </div>
+
+    <div class="chap reveal">
+      <div class="chap-h"><span class="n">02</span><h3>In print</h3><p>The ads placed in a magazine spread and a newspaper, to check how they hold up next to real editorial pages.</p></div>
+      <div class="shots c2" style="align-items:start"><figure class="shot"><img src="img/j_mag.webp" alt="Ad in a magazine spread" loading="lazy" data-lb></figure><figure class="shot"><img src="img/j_news.webp" alt="Ad in a newspaper" loading="lazy" data-lb></figure></div>
+    </div>
+    <div class="next"><button data-open="kuffi">Next project: Kuffi Coffee →</button></div>
+  </div>
+</section>
+
+<section class="kf proj" id="kuffi">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <p class="kicker">Project · Coffee branding · 2024</p>
+        <h2>Kuffi <span class="c">Coffee</span></h2>
+        <span class="tag">start your morning</span>
+        <p>Branding for a coffee label. A geometric wordmark built from cut, rounded strokes, an espresso-and-latte palette and a hand-drawn coffee-branch pattern, carried across stationery and a website hero.</p>
+        <div class="facts"><span>Logo</span><span>Business cards</span><span>Letterhead</span><span>Website hero</span><span>Illustrator</span><span>Photoshop</span></div>
+      </div>
+      <figure class="main shot" style="margin:0"><img src="img/k_logo.webp" alt="Kuffi wordmark in espresso brown" data-lb></figure>
+    </div>
+
+    <div class="chap reveal">
+      <div class="chap-h"><span class="n">01</span><h3>Business cards</h3><p>A latte-coloured card with the coffee-branch pattern: the logo on the front, and email, phone and address on the back.</p></div>
+      <div class="shots c2" style="align-items:start"><figure class="shot"><img src="img/k_card1.webp" alt="Business card front" loading="lazy" data-lb></figure><figure class="shot"><img src="img/k_card2.webp" alt="Business card back with contact details" loading="lazy" data-lb></figure></div>
+      <div class="sw"><div><i style="background:#543C18"></i>Espresso</div><div><i style="background:#D9C2A2"></i>Latte</div><div><i style="background:#7D3A29"></i>Roast</div><div><i style="background:#E0A681"></i>Crema</div></div>
+    </div>
+
+    <div class="chap reveal">
+      <div class="chap-h"><span class="n">02</span><h3>Letterhead</h3><p>Clean white page with stacked espresso and latte shapes in opposite corners, and contact details along the footer.</p></div>
+      <figure class="shot" style="max-width:560px;margin-inline:auto"><img src="img/k_letter.webp" alt="Kuffi letterhead" loading="lazy" data-lb></figure>
+    </div>
+
+    <div class="chap reveal">
+      <div class="chap-h"><span class="n">03</span><h3>Website hero</h3><p>"Start Your Morning With Kuffi": a splashing takeaway cup over coffee beans, a serif headline, and a carousel of speciality coffees.</p></div>
+      <figure class="shot"><img src="img/k_web.webp" alt="Kuffi website hero" loading="lazy" data-lb></figure>
+    </div>
+    <div class="next"><button data-open="social">Next project: Social &amp; Digital →</button></div>
+  </div>
+</section>
+
+<section class="sm proj" id="social">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <p class="kicker">Project · Social media &amp; digital design · 2025–26</p>
+        <h2>Social <span class="c">&amp; Digital</span></h2>
+        <span class="tag">posts, carousels, stories, app screens &amp; banners</span>
+        <p>Day-to-day design for five brands at Fluxusforge: Quikkred, Quikkred Collect, Quikkred Connect, Kredilo and Vikam. Each brand keeps its own colours and voice, while every piece is built to be read in a second on a phone screen.</p>
+        <div class="facts"><span>Quikkred</span><span>Quikkred Collect</span><span>Quikkred Connect</span><span>Kredilo</span><span>Vikam</span><span>Figma</span><span>Photoshop</span></div>
+      </div>
+      <figure class="main shot" style="margin:0"><img src="img/sm_thumb.webp" alt="Three social media posts for Quikkred Collect and Kredilo" data-lb></figure>
+    </div>
+
+    <div class="chap reveal">
+      <div class="chap-h"><span class="n">01</span><h3>Social media posts</h3><p>Single Instagram and LinkedIn posts: one clear headline, one idea and a strong visual, with the brand's logo and website in the same place on every post.</p></div>
+      <p class="sub">Kredilo</p><div class="posts"><figure class="shot"><img src="img/sm_post_kredilo_1.webp" alt="Kredilo Myth vs Fact post" loading="lazy" data-lb></figure><figure class="shot"><img src="img/sm_post_kredilo_2.webp" alt="Kredilo: Know the cost before you commit" loading="lazy" data-lb></figure><figure class="shot"><img src="img/sm_post_kredilo_3.webp" alt="Kredilo: Strong decisions start with the right links" loading="lazy" data-lb></figure><figure class="shot"><img src="img/sm_post_kredilo_4.webp" alt="Kredilo: Make every borrowing decision count" loading="lazy" data-lb></figure><figure class="shot"><img src="img/sm_post_kredilo_5.webp" alt="Kredilo: Stay ahead of your repayment" loading="lazy" data-lb></figure><figure class="shot"><img src="img/sm_post_kredilo_6.webp" alt="Kredilo: Don't miss what matters" loading="lazy" data-lb></figure></div><p class="sub">Quikkred Collect</p><div class="posts"><figure class="shot"><img src="img/sm_post_collect_1.webp" alt="Quikkred Collect: Your ride, your opportunity" loading="lazy" data-lb></figure><figure class="shot"><img src="img/sm_post_collect_2.webp" alt="Quikkred Collect: Stay on time, stay on track" loading="lazy" data-lb></figure><figure class="shot"><img src="img/sm_post_collect_3.webp" alt="Quikkred Collect: Every visit, tracked clearly" loading="lazy" data-lb></figure><figure class="shot"><img src="img/sm_post_collect_4.webp" alt="Quikkred Collect Ganesh Chaturthi post" loading="lazy" data-lb></figure></div><p class="sub">Vikam</p><div class="posts"><figure class="shot"><img src="img/sm_post_vikam_1.webp" alt="Vikam: One app for your everyday finances" loading="lazy" data-lb></figure><figure class="shot"><img src="img/sm_post_vikam_2.webp" alt="Vikam: Your money has categories too" loading="lazy" data-lb></figure><figure class="shot"><img src="img/sm_post_vikam_3.webp" alt="Vikam: Still wondering where your money goes" loading="lazy" data-lb></figure></div><p class="sub">Quikkred Connect</p><div class="posts"><figure class="shot"><img src="img/sm_post_connect_1.webp" alt="Quikkred Connect: Har kaam ka section, ek hi app mein" loading="lazy" data-lb></figure><figure class="shot"><img src="img/sm_post_connect_2.webp" alt="Quikkred Connect: Customer ko loan chahiye? Apni dukaan se hi apply karwaiye" loading="lazy" data-lb></figure></div>
+    </div>
+
+    <div class="chap reveal">
+      <div class="chap-h"><span class="n">02</span><h3>Carousels</h3><p>Swipeable Instagram carousels that teach one thing step by step. Scroll each strip sideways to read it the way it plays on the phone.</p></div>
+      <div class="strip"><img src="img/sm_car_myth.webp" alt="Carousel: Myth vs Fact: Instant Loans" loading="lazy" data-lb></div><p class="strip-cap"><b>Myth vs Fact: Instant Loans</b> · Quikkred · 6 slides · busting common loan myths, one per slide</p><div class="strip"><img src="img/sm_car_salary.webp" alt="Carousel: Salary Never Lasts the Month" loading="lazy" data-lb></div><p class="strip-cap"><b>Salary Never Lasts the Month</b> · Quikkred · 5 slides · where the money goes, with the mascot in each scene</p><div class="strip"><img src="img/sm_car_payday.webp" alt="Carousel: Month-End Payday Stress?" loading="lazy" data-lb></div><p class="strip-cap"><b>Month-End Payday Stress?</b> · Quikkred · 5 slides · a 3D comic story ending in the app</p><div class="strip"><img src="img/sm_car_goals.webp" alt="Carousel: Turn Your Goals Into Reality" loading="lazy" data-lb></div><p class="strip-cap"><b>Turn Your Goals Into Reality</b> · Quikkred · 6 slides · line-icon illustrations on a paper texture</p><div class="strip"><img src="img/sm_car_money.webp" alt="Carousel: Where Did All Your Money Go?" loading="lazy" data-lb></div><p class="strip-cap"><b>Where Did All Your Money Go?</b> · Quikkred · 5 slides · bold collage style</p><div class="strip"><img src="img/sm_pan_noslip.webp" alt="Carousel: No Salary Slip Loan" loading="lazy" data-lb></div><p class="strip-cap"><b>No Salary Slip Loan</b> · Quikkred · 5 slides · one continuous panorama that runs across every swipe</p>
+    </div>
+
+    <div class="chap reveal">
+      <div class="chap-h"><span class="n">03</span><h3>Instagram stories</h3><p>Interactive stories for Quikkred: a quiz, an FAQ, "quick slide" polls and a myth-vs-fact card, plus a five-part series that walks through applying in the app.</p></div>
+      <p class="sub">Quikkred · Quiz, FAQ &amp; polls</p><div class="stories"><figure class="shot"><img src="img/sm_st_quiz_1.webp" alt="Quikkred interactive story 1" loading="lazy" data-lb></figure><figure class="shot"><img src="img/sm_st_quiz_2.webp" alt="Quikkred interactive story 2" loading="lazy" data-lb></figure><figure class="shot"><img src="img/sm_st_quiz_3.webp" alt="Quikkred interactive story 3" loading="lazy" data-lb></figure><figure class="shot"><img src="img/sm_st_quiz_4.webp" alt="Quikkred interactive story 4" loading="lazy" data-lb></figure><figure class="shot"><img src="img/sm_st_quiz_5.webp" alt="Quikkred interactive story 5" loading="lazy" data-lb></figure></div>
+      <p class="sub">Quikkred · App walkthrough series</p><div class="stories"><figure class="shot"><img src="img/sm_st_series_1.webp" alt="Quikkred story series 1" loading="lazy" data-lb></figure><figure class="shot"><img src="img/sm_st_series_2.webp" alt="Quikkred story series 2" loading="lazy" data-lb></figure><figure class="shot"><img src="img/sm_st_series_3.webp" alt="Quikkred story series 3" loading="lazy" data-lb></figure><figure class="shot"><img src="img/sm_st_series_4.webp" alt="Quikkred story series 4" loading="lazy" data-lb></figure><figure class="shot"><img src="img/sm_st_series_5.webp" alt="Quikkred story series 5" loading="lazy" data-lb></figure></div>
+    </div>
+
+    <div class="chap reveal">
+      <div class="chap-h"><span class="n">04</span><h3>Play Store app screens</h3><p>Store listing screenshots that explain each app in one swipe: a short headline, one feature and a real app screen on every card.</p></div>
+      <div class="strip tall"><img src="img/sm_app_dist.webp" alt="Quikkred Collect · Distributor app Play Store screens" loading="lazy" data-lb></div><p class="strip-cap"><b>Quikkred Collect · Distributor app</b> · 8 screens: welcome, onboarding, retail network, payouts, document upload, KYC review, profile and rewards</p><div class="strip tall"><img src="img/sm_app_agent.webp" alt="Quikkred Collect · Field agent app Play Store screens" loading="lazy" data-lb></div><p class="strip-cap"><b>Quikkred Collect · Field agent app</b> · 8 screens: secure login, KYC, dashboard, route map, visit review, police verification, e-sign and guidance</p><div class="strip tall"><img src="img/sm_app_vikam.webp" alt="Vikam · Money manager app Play Store screens" loading="lazy" data-lb></div><p class="strip-cap"><b>Vikam · Money manager app</b> · 4 screens: onboarding, language choice, dashboard and the all-in-one home</p>
+    </div>
+
+    <div class="chap reveal">
+      <div class="chap-h"><span class="n">05</span><h3>Social banners</h3><p>Matching cover banners for every channel, resized and re-laid out for each format so the message stays clear at every size.</p></div>
+      <p class="sub">Quikkred</p><div class="bnrs"><figure class="shot bn"><img src="img/sm_bn_quikkred_1.webp" alt="Quikkred X / Twitter header" loading="lazy" data-lb><figcaption>X / Twitter header</figcaption></figure><figure class="shot bn"><img src="img/sm_bn_quikkred_2.webp" alt="Quikkred Facebook cover" loading="lazy" data-lb><figcaption>Facebook cover</figcaption></figure><figure class="shot bn"><img src="img/sm_bn_quikkred_3.webp" alt="Quikkred YouTube banner" loading="lazy" data-lb><figcaption>YouTube banner</figcaption></figure></div><p class="sub">Quikkred Collect</p><div class="bnrs"><figure class="shot bn"><img src="img/sm_bn_collect_1.webp" alt="Quikkred Collect X / Twitter header" loading="lazy" data-lb><figcaption>X / Twitter header</figcaption></figure><figure class="shot bn"><img src="img/sm_bn_collect_2.webp" alt="Quikkred Collect Facebook cover" loading="lazy" data-lb><figcaption>Facebook cover</figcaption></figure><figure class="shot bn"><img src="img/sm_bn_collect_3.webp" alt="Quikkred Collect LinkedIn banner" loading="lazy" data-lb><figcaption>LinkedIn banner</figcaption></figure></div><p class="sub">Quikkred Connect</p><div class="bnrs"><figure class="shot bn"><img src="img/sm_bn_connect_1.webp" alt="Quikkred Connect X / Twitter header" loading="lazy" data-lb><figcaption>X / Twitter header</figcaption></figure><figure class="shot bn"><img src="img/sm_bn_connect_2.webp" alt="Quikkred Connect Facebook cover" loading="lazy" data-lb><figcaption>Facebook cover</figcaption></figure><figure class="shot bn"><img src="img/sm_bn_connect_3.webp" alt="Quikkred Connect LinkedIn banner" loading="lazy" data-lb><figcaption>LinkedIn banner</figcaption></figure><figure class="shot bn"><img src="img/sm_bn_connect_4.webp" alt="Quikkred Connect YouTube banner" loading="lazy" data-lb><figcaption>YouTube banner</figcaption></figure></div><p class="sub">Kredilo</p><div class="bnrs"><figure class="shot bn"><img src="img/sm_bn_kredilo_1.webp" alt="Kredilo X / Twitter header" loading="lazy" data-lb><figcaption>X / Twitter header</figcaption></figure><figure class="shot bn"><img src="img/sm_bn_kredilo_2.webp" alt="Kredilo Facebook cover" loading="lazy" data-lb><figcaption>Facebook cover</figcaption></figure><figure class="shot bn"><img src="img/sm_bn_kredilo_3.webp" alt="Kredilo LinkedIn banner" loading="lazy" data-lb><figcaption>LinkedIn banner</figcaption></figure></div><p class="sub">Vikam</p><div class="bnrs"><figure class="shot bn"><img src="img/sm_bn_vikam_1.webp" alt="Vikam X / Twitter header" loading="lazy" data-lb><figcaption>X / Twitter header</figcaption></figure><figure class="shot bn"><img src="img/sm_bn_vikam_2.webp" alt="Vikam Facebook cover" loading="lazy" data-lb><figcaption>Facebook cover</figcaption></figure><figure class="shot bn"><img src="img/sm_bn_vikam_3.webp" alt="Vikam LinkedIn banner" loading="lazy" data-lb><figcaption>LinkedIn banner</figcaption></figure><figure class="shot bn"><img src="img/sm_bn_vikam_4.webp" alt="Vikam YouTube banner" loading="lazy" data-lb><figcaption>YouTube banner</figcaption></figure></div>
+    </div>
+    <div class="next"><button data-open="quikkred">Next project: Quikkred →</button></div>
+  </div>
+</section>
+
+
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <p class="kicker" style="color:#9AA0A8">Contact</p>
+    <h2>THANK<br><span>YOU.</span></h2>
+    <p style="margin:22px 0 0;max-width:46ch;opacity:.85">Open to freelance and full-time roles in brand, packaging and UI/UX design.</p>
+    <a class="lnk" href="https://www.linkedin.com/in/chetanya-sangwan-65181924b" target="_blank" rel="noopener">Connect on LinkedIn ↗</a><a class="lnk ghost" href="https://www.behance.net/chetanyasangwan" target="_blank" rel="noopener">Behance ↗</a>
+    <small>© 2026 Chetanya Sangwan</small>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <img id="lbImg" alt="">
+  <button class="x" id="lbX" aria-label="Close">✕</button>
+  <button class="p" id="lbP" aria-label="Previous">←</button>
+  <button class="n" id="lbN" aria-label="Next">→</button>
+</div>
+
+<script>
+document.documentElement.classList.add('js');
+const $ = s => document.querySelector(s);
+// lightbox
+const imgs = [...document.querySelectorAll('img[data-lb]')]; let I = 0, back = null;
+const show = () => { $('#lbImg').src = imgs[I].src; $('#lbImg').alt = imgs[I].alt; };
+imgs.forEach((im, i) => { im.tabIndex = 0; const open = () => { I = i; back = im; show(); $('#lb').classList.add('open'); $('#lbX').focus(); }; im.addEventListener('click', open); im.addEventListener('keydown', e => { if (e.key === 'Enter') open(); }); });
+const close = () => { $('#lb').classList.remove('open'); if (back) back.focus(); };
+$('#lbX').onclick = close;
+$('#lbP').onclick = () => { I = (I - 1 + imgs.length) % imgs.length; show(); };
+$('#lbN').onclick = () => { I = (I + 1) % imgs.length; show(); };
+$('#lb').onclick = e => { if (e.target.id === 'lb') close(); };
+document.addEventListener('keydown', e => { if (!$('#lb').classList.contains('open')) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') $('#lbP').click(); if (e.key === 'ArrowRight') $('#lbN').click(); });
+
+
+// project switcher: one project on screen at a time, routed by #hash
+(() => {
+  const projs = [...document.querySelectorAll('.proj')], bar = $('#pbar');
+  $('#pcount').textContent = String(projs.length).padStart(2, '0');
+  const show = (id, scroll) => {
+    const hit = projs.find(p => p.id === id);
+    projs.forEach(p => p.hidden = !hit || p !== hit);
+    bar.hidden = !hit;
+    bar.querySelectorAll('[data-open]').forEach(b => b.setAttribute('aria-current', String(b.dataset.open === id))); const cur = bar.querySelector('[aria-current="true"]'), bw = bar.querySelector('.wrap'); if (cur && bw) bw.scrollLeft = cur.offsetLeft - bw.offsetLeft - bw.clientWidth/2 + cur.offsetWidth/2;
+    if (scroll) (hit ? bar : $('#work')).scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-open]'); if (!b) return;
+    const id = b.dataset.open;
+    try { history.replaceState(null, '', id ? '#' + id : '#work'); } catch (_) {}
+    show(id, true);
+  });
+  addEventListener('hashchange', () => show(location.hash.slice(1), true));
+  show(location.hash.slice(1), false);
+})();
+
+// reveal on scroll (content is visible without JS)
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12}) : null;
+document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+
+// cover: floating soft bubbles
+(() => {
+  const c = $('#sky'), g = c.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cols = ['#24B79A','#407CDC','#E8429A','#F2872E','#F8D96B'];
+  let W, H, dots = [];
+  const size = () => { const r = c.getBoundingClientRect(), d = devicePixelRatio || 1; W = r.width; H = r.height; c.width = W * d; c.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); };
+  size(); addEventListener('resize', size);
+  for (let i = 0; i < 26; i++) dots.push({x: Math.random(), y: Math.random(), r: 6 + Math.random() * 26, s: .00015 + Math.random() * .0004, c: cols[i % cols.length], p: Math.random() * 6.28});
+  const draw = t => {
+    g.clearRect(0, 0, W, H);
+    for (const d of dots) {
+      const y = ((d.y - t * d.s) % 1 + 1) % 1, x = d.x + Math.sin(t / 1400 + d.p) * .015;
+      g.globalAlpha = .16; g.fillStyle = d.c; g.beginPath(); g.arc(x * W, y * (H + 60) - 30, d.r, 0, 6.283); g.fill();
+    }
+    if (!reduce) requestAnimationFrame(draw);
+  };
+  requestAnimationFrame(draw);
+})();
+
+(() => {
+  const d = document.getElementById('deck'); if (!d) return;
+  const cards = [...d.querySelectorAll('button.dk')], dots = [...d.querySelectorAll('.dots button')], n = cards.length;
+  let cur = 0, t = null, hold = false;
+  const set = i => { cur = (i + n) % n; cards.forEach((c, k) => { let p = (k - cur + n) % n; if (p > n / 2) p -= n; c.dataset.p = Math.max(-2, Math.min(2, p)); c.tabIndex = p === 0 ? 0 : -1; }); dots.forEach((b, k) => b.setAttribute('aria-selected', String(k === cur))); };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const play = () => { clearInterval(t); if (!reduce && !hold) t = setInterval(() => { if (!document.hidden) set(cur + 1); }, 2800); };
+  dots.forEach((b, k) => b.addEventListener('click', e => { e.stopPropagation(); set(k); play(); }));
+  cards.forEach((c, k) => c.addEventListener('click', e => { const p = +c.dataset.p; if (p !== 0) { e.preventDefault(); e.stopImmediatePropagation(); set(k); play(); } }, true));
+  d.addEventListener('mouseenter', () => { hold = true; clearInterval(t); }); d.addEventListener('mouseleave', () => { hold = false; play(); });
+  d.addEventListener('focusin', () => { hold = true; clearInterval(t); }); d.addEventListener('focusout', () => { hold = false; play(); });
+  set(0); play();
+})();
+</script>
+</body>
+</html>
+
+</body></html>
